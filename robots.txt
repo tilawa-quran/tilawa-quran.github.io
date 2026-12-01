@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tilawa-quran.github.io/sitemap.xml
