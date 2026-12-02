@@ -1,0 +1,346 @@
+[
+{
+"id": "akhdar",
+"ar": "إبراهيم الأخضر",
+"en": "Ibrahim Al-Akhdar",
+"folder": "Ibrahim_Akhdar_32kbps",
+"by": 1944,
+"top": 0
+},
+{
+"id": "basit_muj",
+"ar": "عبد الباسط عبد الصمد (مجوّد)",
+"en": "Abdul Basit Abdus Samad (Mujawwad)",
+"folder": "Abdul_Basit_Mujawwad_128kbps",
+"by": 1927,
+"top": 0
+},
+{
+"id": "basit",
+"ar": "عبد الباسط عبد الصمد (مرتل)",
+"en": "Abdul Basit Abdus Samad (Murattal)",
+"folder": "Abdul_Basit_Murattal_192kbps",
+"by": 1927,
+"top": 1
+},
+{
+"id": "hudhaify",
+"ar": "علي الحذيفي",
+"en": "Ali Al-Hudhaify",
+"folder": "Hudhaify_128kbps",
+"by": 1947,
+"top": 1
+},
+{
+"id": "suesy",
+"ar": "علي حجاج السويسي",
+"en": "Ali Hajjaj Al-Suesy",
+"folder": "Ali_Hajjaj_AlSuesy_128kbps",
+"by": 1926,
+"top": 0
+},
+{
+"id": "tablawi",
+"ar": "محمد الطبلاوي",
+"en": "Mohammad Al-Tablawi",
+"folder": "Mohammad_al_Tablaway_128kbps",
+"by": 1934,
+"top": 0
+},
+{
+"id": "minshawy_teacher",
+"ar": "محمد صديق المنشاوي (المعلم)",
+"en": "Mohamed Siddiq Al-Minshawi (Muallim)",
+"folder": "Minshawy_Teacher_128kbps",
+"by": 1920,
+"top": 0
+},
+{
+"id": "minshawy_muj",
+"ar": "محمد صديق المنشاوي (مجوّد)",
+"en": "Mohamed Siddiq Al-Minshawi (Mujawwad)",
+"folder": "Minshawy_Mujawwad_192kbps",
+"by": 1920,
+"top": 0
+},
+{
+"id": "minshawy",
+"ar": "محمد صديق المنشاوي (مرتل)",
+"en": "Mohamed Siddiq Al-Minshawi (Murattal)",
+"folder": "Minshawy_Murattal_128kbps",
+"by": 1920,
+"top": 1
+},
+{
+"id": "husary",
+"ar": "محمود خليل الحصري",
+"en": "Mahmoud Khalil Al-Husary",
+"folder": "Husary_128kbps",
+"by": 1917,
+"top": 1
+},
+{
+"id": "husary_mua",
+"ar": "محمود خليل الحصري (المعلم)",
+"en": "Mahmoud Khalil Al-Husary (Muallim)",
+"folder": "Husary_Muallim_128kbps",
+"by": 1917,
+"top": 0
+},
+{
+"id": "husary_muj",
+"ar": "محمود خليل الحصري (مجوّد)",
+"en": "Mahmoud Khalil Al-Husary (Mujawwad)",
+"folder": "Husary_128kbps_Mujawwad",
+"by": 1917,
+"top": 0
+},
+{
+"id": "banna",
+"ar": "محمود علي البنا",
+"en": "Mahmoud Ali Al-Banna",
+"folder": "mahmoud_ali_al_banna_32kbps",
+"by": 1926,
+"top": 0
+},
+{
+"id": "ajamy",
+"ar": "أحمد بن علي العجمي",
+"en": "Ahmed ibn Ali Al-Ajamy",
+"folder": "ahmed_ibn_ali_al_ajamy_128kbps",
+"by": 1968,
+"top": 0
+},
+{
+"id": "neana",
+"ar": "أحمد نعينع",
+"en": "Ahmed Neana",
+"folder": "Ahmed_Neana_128kbps",
+"by": 1954,
+"top": 0
+},
+{
+"id": "sowaid",
+"ar": "أيمن سويد",
+"en": "Ayman Sowaid",
+"folder": "Ayman_Sowaid_64kbps",
+"by": 1955,
+"top": 0
+},
+{
+"id": "qahtani",
+"ar": "خالد القحطاني",
+"en": "Khalid Al-Qahtani",
+"folder": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+"by": 1969,
+"top": 0
+},
+{
+"id": "tunaiji",
+"ar": "خليفة الطنيجي",
+"en": "Khalefa Al-Tunaiji",
+"folder": "khalefa_al_tunaiji_64kbps",
+"by": 1969,
+"top": 0
+},
+{
+"id": "ghamadi",
+"ar": "سعد الغامدي",
+"en": "Saad Al-Ghamdi",
+"folder": "Ghamadi_40kbps",
+"by": 1967,
+"top": 1
+},
+{
+"id": "shuraym",
+"ar": "سعود الشريم",
+"en": "Saud Ash-Shuraim",
+"folder": "Saood_ash-Shuraym_128kbps",
+"by": 1966,
+"top": 1
+},
+{
+"id": "sudais",
+"ar": "عبد الرحمن السديس",
+"en": "Abdurrahman As-Sudais",
+"folder": "Abdurrahmaan_As-Sudais_192kbps",
+"by": 1962,
+"top": 1
+},
+{
+"id": "matroud",
+"ar": "عبد الله المطرود",
+"en": "Abdullah Al-Matroud",
+"folder": "Abdullah_Matroud_128kbps",
+"by": 1963,
+"top": 0
+},
+{
+"id": "basfar",
+"ar": "عبد الله بصفر",
+"en": "Abdullah Basfar",
+"folder": "Abdullah_Basfar_192kbps",
+"by": 1961,
+"top": 0
+},
+{
+"id": "alili",
+"ar": "عزيز عليلي",
+"en": "Aziz Alili",
+"folder": "aziz_alili_128kbps",
+"by": 1968,
+"top": 0
+},
+{
+"id": "muaiqly",
+"ar": "ماهر المعيقلي",
+"en": "Maher Al-Muaiqly",
+"folder": "MaherAlMuaiqly128kbps",
+"by": 1969,
+"top": 1
+},
+{
+"id": "ayyoub",
+"ar": "محمد أيوب",
+"en": "Muhammad Ayyub",
+"folder": "Muhammad_Ayyoub_128kbps",
+"by": 1952,
+"top": 1
+},
+{
+"id": "jibreel",
+"ar": "محمد جبريل",
+"en": "Muhammad Jibreel",
+"folder": "Muhammad_Jibreel_128kbps",
+"by": 1964,
+"top": 0
+},
+{
+"id": "shaatree",
+"ar": "أبو بكر الشاطري",
+"en": "Abu Bakr Ash-Shatri",
+"folder": "Abu_Bakr_Ash-Shaatree_128kbps",
+"by": 1970,
+"top": 1
+},
+{
+"id": "alalaqimy",
+"ar": "أكرم العلاقمي",
+"en": "Akram Al-Alaqimy",
+"folder": "Akram_AlAlaqimy_128kbps",
+"by": 1971,
+"top": 0
+},
+{
+"id": "budair",
+"ar": "صلاح البدير",
+"en": "Salah Al-Budair",
+"folder": "Salah_Al_Budair_128kbps",
+"by": 1971,
+"top": 0
+},
+{
+"id": "juhany",
+"ar": "عبد الله عواد الجهني",
+"en": "Abdullah Awwad Al-Juhany",
+"folder": "Abdullaah_3awwaad_Al-Juhaynee_128kbps",
+"by": 1976,
+"top": 0
+},
+{
+"id": "alafasy",
+"ar": "مشاري راشد العفاسي",
+"en": "Mishary Rashid Alafasy",
+"folder": "Alafasy_128kbps",
+"by": 1976,
+"top": 1
+},
+{
+"id": "rifai",
+"ar": "هاني الرفاعي",
+"en": "Hani Ar-Rifai",
+"folder": "Hani_Rifai_192kbps",
+"by": 1974,
+"top": 1
+},
+{
+"id": "salamah",
+"ar": "ياسر سلامة",
+"en": "Yaser Salamah",
+"folder": "Yaser_Salamah_128kbps",
+"by": 1975,
+"top": 0
+},
+{
+"id": "abbad",
+"ar": "فارس عباد",
+"en": "Fares Abbad",
+"folder": "Fares_Abbad_64kbps",
+"by": 1980,
+"top": 0
+},
+{
+"id": "qatami",
+"ar": "ناصر القطامي",
+"en": "Nasser Al-Qatami",
+"folder": "Nasser_Alqatami_128kbps",
+"by": 1980,
+"top": 0
+},
+{
+"id": "dussary",
+"ar": "ياسر الدوسري",
+"en": "Yasser Ad-Dussary",
+"folder": "Yasser_Ad-Dussary_128kbps",
+"by": 1980,
+"top": 0
+},
+{
+"id": "sahl",
+"ar": "سهل ياسين",
+"en": "Sahl Yassin",
+"folder": "Sahl_Yassin_128kbps",
+"by": 0,
+"top": 0
+},
+{
+"id": "bukhatir",
+"ar": "صلاح بوخاطر",
+"en": "Salah Bukhatir",
+"folder": "Salaah_AbdulRahman_Bukhatir_128kbps",
+"by": 0,
+"top": 0
+},
+{
+"id": "jaber",
+"ar": "علي جابر",
+"en": "Ali Jaber",
+"folder": "Ali_Jaber_64kbps",
+"by": 0,
+"top": 0
+},
+{
+"id": "mansoori",
+"ar": "كريم منصوري",
+"en": "Karim Mansoori",
+"folder": "Karim_Mansoori_40kbps",
+"by": 0,
+"top": 0
+},
+{
+"id": "qasim",
+"ar": "محسن القاسم",
+"en": "Muhsin Al-Qasim",
+"folder": "Muhsin_Al_Qasim_192kbps",
+"by": 0,
+"top": 0
+},
+{
+"id": "abdulkareem",
+"ar": "محمد عبد الكريم",
+"en": "Muhammad AbdulKareem",
+"folder": "Muhammad_AbdulKareem_128kbps",
+"by": 0,
+"top": 0
+}
+]
