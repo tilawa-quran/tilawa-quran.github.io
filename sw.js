@@ -1,14 +1,116 @@
-/* Temporary pass-through worker while the site is paused.
-   Clears the old app shell so every visitor sees the current live pages,
-   and keeps the downloaded-audio cache intact for when the app returns. */
-self.addEventListener('install', () => { self.skipWaiting(); });
+const SHELL = 'tilawa-shell-v6';
+const ASSETS = [
+  'index.html', 'style.css', 'core.js', 'player.js', 'video.js', 'manifest.webmanifest',
+  'data/quran.json', 'data/reciters.json', 'data/full_sources.json',
+  'fonts/amiriquran.ttf', 'fonts/cairo.ttf', 'fonts/tajawal.ttf', 'fonts/tajawal_bold.ttf', 'fonts/amiri.ttf',
+  'img/icon192.png', 'img/icon512.png', 'img/logo.png', 'img/about.jpg', 'img/sadaqa.jpg',
+  'img/orn0.png','img/orn1.png','img/orn2.png','img/orn3.png','img/orn4.png','img/orn5.png',
+  'img/bg/th/b01.jpg',
+  'img/bg/th/b02.jpg',
+  'img/bg/th/b03.jpg',
+  'img/bg/th/b04.jpg',
+  'img/bg/th/b05.jpg',
+  'img/bg/th/b06.jpg',
+  'img/bg/th/b07.jpg',
+  'img/bg/th/b08.jpg',
+  'img/bg/th/b09.jpg',
+  'img/bg/th/b10.jpg',
+  'img/bg/th/b11.jpg',
+  'img/bg/th/b12.jpg',
+  'img/bg/th/b13.jpg',
+  'img/bg/th/b14.jpg',
+  'img/bg/th/b15.jpg',
+  'img/bg/th/b16.jpg',
+  'img/bg/th/b17.jpg',
+  'img/bg/th/b18.jpg',
+  'img/bg/th/b19.jpg',
+  'img/bg/th/b20.jpg',
+  'img/bg/th/b21.jpg',
+  'img/bg/th/b22.jpg',
+  'img/bg/th/b23.jpg',
+  'img/bg/th/b24.jpg',
+  'img/bg/th/b25.jpg',
+  'img/bg/th/b26.jpg',
+  'img/bg/th/b27.jpg',
+  'img/bg/th/b28.jpg',
+  'img/bg/th/b29.jpg',
+  'img/bg/th/b30.jpg',
+  'img/bg/th/w01.jpg',
+  'img/bg/th/w02.jpg',
+  'img/bg/th/w03.jpg',
+  'img/bg/th/w04.jpg',
+  'img/bg/th/w05.jpg',
+  'img/bg/th/w06.jpg',
+  'img/bg/th/w07.jpg',
+  'img/bg/th/w08.jpg',
+  'img/bg/th/w09.jpg',
+  'img/bg/th/w10.jpg',
+  'img/bg/th/w11.jpg',
+  'img/bg/th/w12.jpg',
+  'img/bg/th/w13.jpg',
+  'img/bg/th/w14.jpg',
+  'img/bg/th/w15.jpg',
+  'img/bg/th/w16.jpg',
+  'img/bg/th/w17.jpg',
+  'img/bg/th/w18.jpg',
+  'img/bg/th/w19.jpg',
+  'img/bg/th/w20.jpg',
+  'img/bg/th/w21.jpg',
+  'img/bg/th/w22.jpg',
+  'img/bg/th/w23.jpg',
+  'img/bg/th/w24.jpg',
+  'img/bg/th/w25.jpg',
+  'img/bg/th/w26.jpg',
+  'img/bg/th/w27.jpg',
+  'img/bg/th/w28.jpg',
+  'img/bg/th/w29.jpg',
+  'img/bg/th/w30.jpg',
+  'img/bg/th/w31.jpg',
+  'img/bg/th/w32.jpg',
+  'img/bg/th/w33.jpg',
+  'img/bg/th/w34.jpg',
+  'img/bg/th/q01.jpg',
+  'img/bg/th/q02.jpg',
+  'img/bg/th/q03.jpg',
+  'img/bg/th/q04.jpg',
+  'img/bg/th/q05.jpg',
+  'img/bg/th/q06.jpg',
+  'img/bg/th/q07.jpg',
+  'img/bg/th/q08.jpg',
+  'img/bg/th/q09.jpg',
+  'img/bg/th/q10.jpg',
+  'img/bg/th/q11.jpg',
+  'img/bg/th/q12.jpg',
+  'img/bg/th/q13.jpg',
+  'img/bg/th/q14.jpg',
+  'img/bg/th/q15.jpg',
+  'img/bg/th/q16.jpg',
+  'img/bg/th/q17.jpg',
+  'img/bg/th/q18.jpg',
+  'img/bg/th/q19.jpg',
+  'img/bg/th/q20.jpg',
+  'img/bg/th/q21.jpg',
+  'img/bg/th/q22.jpg',
+  'img/bg/th/q23.jpg',
+  'img/bg/th/q24.jpg',
+  'img/bg/th/q25.jpg',
+  'img/bg/th/q26.jpg',
+  'img/bg/th/q27.jpg',
+  'img/bg/th/q28.jpg',
+  'img/bg/th/q29.jpg',
+  'img/bg/th/q30.jpg',
+];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(SHELL).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+});
 self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys()
-      .then(ks => Promise.all(ks.filter(k => k.indexOf('tilawa-shell') === 0).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== SHELL && k !== 'tilawa-audio-v1').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
-  e.respondWith(fetch(e.request));
+  const u = new URL(e.request.url);
+  if (u.origin !== location.origin) return; // audio handled by the page cache
+  e.respondWith(caches.match(e.request, {ignoreSearch: true}).then(r => r || fetch(e.request).then(resp => {
+    if (resp.ok && e.request.method === 'GET') { const cp = resp.clone(); caches.open(SHELL).then(c => c.put(e.request, cp)); }
+    return resp;
+  })));
 });

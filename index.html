@@ -2,26 +2,46 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b3d2e">
-<title>تِلاوة | قريبًا</title>
-<style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#0b3d2e,#145a43);color:#fbf6e6;font-family:'Noto Naskh Arabic',Amiri,Tahoma,sans-serif;text-align:center;padding:20px}
-  .box{max-width:420px}
-  h1{color:#d4af37;font-size:52px;margin:0 0 10px}
-  p{font-size:20px;line-height:2}
-  .soon{display:inline-block;border:2px solid #d4af37;color:#d4af37;border-radius:40px;padding:8px 34px;font-size:22px;margin:10px 0 22px}
-  a.btn{display:inline-block;background:#d4af37;color:#0b3d2e;font-weight:700;font-size:18px;padding:12px 34px;border-radius:40px;text-decoration:none}
-  .small{font-size:14px;opacity:.75;margin-top:14px}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#073F32">
+<title>تِلاوة | القرآن الكريم في المتصفح</title>
+<meta name="description" content="تطبيق تلاوة - استمع للقرآن الكريم كاملًا بأصوات 43 قارئ، بدون موسيقى وبدون فواصل بين الآيات، وصمّم فيديو لآياتك. تطبيق حازم عيد الفيومي (حازم الزوز) - صدقة جارية.">
+<meta name="keywords" content="تطبيق تلاوة, تطبيق حازم عيد, حازم عيد الفيومي, حازم الزوز, تطبيق تلاوة بتاع حازم عيد, تطبيق احمد عيد, قرآن كريم, استماع قرآن, صانع فيديو آيات">
+<meta property="og:title" content="تِلاوة | القرآن الكريم في المتصفح">
+<meta property="og:description" content="استمع للقرآن الكريم وصمّم فيديو لآياتك مباشرة في المتصفح. تطبيق حازم عيد الفيومي.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/logo.png">
+<link rel="apple-touch-icon" href="img/logo.png">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="box">
-    <h1>تِلاوة</h1>
-    <span class="soon">قريبًا بإذن الله</span>
-    <p>نطوّر نسخة الويب الآن لتعود أجمل وأسرع.<br>تطبيق أندرويد متاح كما هو:</p>
-    <a class="btn" href="https://github.com/tilawa-quran/tilawa-quran.github.io/releases/latest/download/tilawa-v34.apk">تحميل التطبيق لأندرويد</a>
-    <div class="small">صدقة جارية — نرجو الدعاء بالرحمة والمغفرة</div>
-  </div>
+<header id="topbar">
+  <button id="burger" type="button" aria-label="القائمة"></button>
+  <button id="tbBack" type="button" class="hidden" aria-label="رجوع"></button>
+  <div id="tbTitle">تِلاوة</div>
+</header>
+<div id="drawer" class="hidden">
+  <div class="dmask"></div>
+  <aside class="dpanel">
+    <div class="dhead"><img src="img/logo.png" alt=""><b>تِلاوة | TILAWA</b></div>
+    <a href="#/" data-ic="home">الرئيسية</a>
+    <a href="#/quran" data-ic="book">القرآن الكريم</a>
+    <a href="#/video" data-ic="movie">صانع الفيديو</a>
+    <a href="#/lib" data-ic="folder">مكتبتي</a>
+    <a href="#/fav" data-ic="heart">المفضلة</a>
+    <a href="#/settings" data-ic="tune">الإعدادات</a>
+    <a href="#/about" data-ic="info">عن التطبيق</a>
+    <a href="https://github.com/tilawa-quran/tilawa-quran.github.io/releases/latest/download/tilawa-v34.apk" class="apk" data-ic="download">تحميل التطبيق (APK)</a>
+  </aside>
+</div>
+<main id="view"></main>
+<div id="mini" class="hidden">
+  <div id="miniText"></div>
+  <button id="miniPlay" type="button"></button>
+</div>
+<script src="core.js"></script>
+<script src="player.js"></script>
+<script src="video.js"></script>
 </body>
 </html>
