@@ -32,7 +32,7 @@
     <a href="#/fav" data-ic="heart">المفضلة</a>
     <a href="#/settings" data-ic="tune">الإعدادات</a>
     <a href="#/about" data-ic="info">عن التطبيق</a>
-    <a href="https://github.com/tilawa-quran/tilawa-quran.github.io/releases/latest/download/tilawa-v34.apk" class="apk" data-ic="download">تحميل التطبيق (APK)</a>
+    <a href="https://github.com/tilawa-quran/tilawa-quran.github.io/releases/latest/download/tilawa-v34.apk" class="apk" data-apk data-ic="download">تحميل التطبيق (APK) <small id="apkVer" style="opacity:.75;font-size:11px"></small></a>
   </aside>
 </div>
 <main id="view"></main>
@@ -43,5 +43,27 @@
 <script src="core.js"></script>
 <script src="player.js"></script>
 <script src="video.js"></script>
+
+<script>
+/* APK link comes from latest.json (never cached) so the page can't point at a dead file. */
+(function () {
+  function apply(url, ver) {
+    document.querySelectorAll('a.apk, a[data-apk], a[href*="releases/latest/download"], a[href*="/releases/download/"]').forEach(function (a) {
+      a.href = url; a.setAttribute('data-apk', '1');
+    });
+    var v = document.getElementById('apkVer');
+    if (v && ver) v.textContent = 'v' + ver;
+  }
+  function load() {
+    fetch('latest.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j && j.apkUrl) apply(j.apkUrl, j.versionName || j.versionCode); })
+      .catch(function () {});
+  }
+  load();
+  document.addEventListener('DOMContentLoaded', load);
+  setTimeout(load, 2500);
+})();
+</script>
 </body>
 </html>
