@@ -1,8 +1,8 @@
 {
-  "apkUrl": "https://github.com/tilawa-quran/tilawa-quran.github.io/releases/latest/download/tilawa-v40.apk",
-  "versionCode": 40,
-  "versionName": "4.0",
-  "notes": "صانع الفيديو بقى ينزّل الآيات المطلوبة بس (أسرع ومبقاش يعلّق)، تكرار الآية شغال، وشريط المشغل بيعرض مدة الآية.",
+  "apkUrl": "https://eauhznabtlzqqfdgtxrb.supabase.co/storage/v1/object/public/apk/tilawa-v41.apk",
+  "versionCode": 41,
+  "versionName": "4.1",
+  "notes": "تقدّم التنزيل بقى يظهر في قائمة السور (نزل/فاضل بالميجا) وفي المشغل، ومبقاش يعلّق للأبد. ومعاها إصلاحات 4.0: صانع الفيديو بينزّل الآيات المطلوبة بس، تكرار الآية شغال، ومدة الآية في الشريط.",
   "requiresReinstall": true,
   "reinstallNote": "لو عندك نسخة أقدم من 3.8، احذفها مرة واحدة ونزّل النسخة الجديدة. من 3.8 وطالع كل التحديثات هتتركب عادي.",
   "updated": "2026-12-12"
