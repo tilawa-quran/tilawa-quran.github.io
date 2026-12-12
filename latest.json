@@ -1,9 +1,9 @@
 {
-  "apkUrl": "https://github.com/tilawa-quran/tilawa-quran.github.io/releases/latest/download/tilawa-v38.apk",
-  "versionCode": 38,
-  "versionName": "3.8",
-  "notes": "التنزيل مبقاش بيعلّق، شريط تقدّم في صف السورة، المكتبة بتعرض المنزّل، الرجوع جوّه التطبيق، تكرار الآية، وشريط مدة في المشغل.",
+  "apkUrl": "https://github.com/tilawa-quran/tilawa-quran.github.io/releases/latest/download/tilawa-v39.apk",
+  "versionCode": 39,
+  "versionName": "3.9",
+  "notes": "إضافة الشيخ خالد الجليل (حفص عن عاصم) — القرآن كامل ١١٤ سورة مع توقيتات الآيات. عدد القراء بقى ٤٤.",
   "requiresReinstall": true,
-  "reinstallNote": "لو عندك نسخة قديمة، احذفها مرة واحدة ونزّل النسخة الجديدة. بعد كده كل التحديثات هتتركب عادي.",
+  "reinstallNote": "لو عندك نسخة أقدم من 3.8، احذفها مرة واحدة ونزّل النسخة الجديدة. من 3.8 وطالع كل التحديثات هتتركب عادي.",
   "updated": "2026-12-12"
 }
