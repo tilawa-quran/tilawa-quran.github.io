@@ -1,4 +1,4 @@
-const SHELL = 'tilawa-shell-v6';
+const SHELL = 'tilawa-shell-v7';
 const ASSETS = [
   'index.html', 'style.css', 'core.js', 'player.js', 'video.js', 'manifest.webmanifest',
   'data/quran.json', 'data/reciters.json', 'data/full_sources.json',
