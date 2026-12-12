@@ -1,9 +1,8 @@
 {
-  "apkUrl": "https://eauhznabtlzqqfdgtxrb.supabase.co/storage/v1/object/public/apk/tilawa-v43.apk",
-  "versionCode": 43,
-  "versionName": "4.3",
-  "notes": "إصلاح تجميد التطبيق عند تنزيل سورة كبيرة: قفل داخلي كان بيوقف الشاشة طول التنزيل اتشال، والتنزيل بقى بيكمّل من مكانه لو الشبكة قطعت وبيرجع يحاول لوحده. ومعاها تقدّم التنزيل بالميجا، وإيقاف فوري، وإصلاحات التكرار والمدة.",
-  "requiresReinstall": true,
+  "apkUrl": "https://eauhznabtlzqqfdgtxrb.supabase.co/storage/v1/object/public/apk/tilawa-v44.apk",
+  "versionCode": 44,
+  "versionName": "4.4",
+  "notes": "التطبيق بقى يعرّفك لوحده لما تنزل نسخة جديدة (مرة في اليوم، بدون ما يعلّق حاجة). ومعاها إصلاح تجميد التنزيل للسور الكبيرة، واستكمال التنزيل لو الشبكة قطعت.",
   "reinstallNote": "لو عندك نسخة أقدم من 3.8، احذفها مرة واحدة ونزّل النسخة الجديدة. من 3.8 وطالع كل التحديثات هتتركب عادي.",
   "updated": "2026-12-12"
 }
