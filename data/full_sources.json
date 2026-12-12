@@ -262,5 +262,13 @@
     "folder_url": "https://cdn.mp3quran.net/audio/muhammad-abdulkareem/r1/",
     "soar_count": 114,
     "soar_link": "https://www.mp3quran.net/api/v3/ayat_timing/soar?read=115"
+  },
+  "jalil": {
+    "id": 20,
+    "name": "خالد الجليل",
+    "rewaya": "حفص عن عاصم",
+    "folder_url": "https://cdn.mp3quran.net/audio/khalid-jalil/r1/",
+    "soar_count": 114,
+    "soar_link": "https://www.mp3quran.net/api/v3/ayat_timing/soar?read=20"
   }
 }
