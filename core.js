@@ -290,6 +290,7 @@ const EN = ("Al-Fatihah,Al-Baqarah,Aal-Imran,An-Nisa,Al-Ma'idah,Al-An'am,Al-A'ra
 
 /* ---------- router ---------- */
 function route() {
+  try { history.replaceState({ tl: 1 }, '', location.href); } catch (e) {}
   const h = location.hash || '#/';
   Player.onState = Player.onAyah = Player.onTime = null;
   document.querySelectorAll('#topbar .tact').forEach(x => x.remove());
@@ -316,6 +317,27 @@ function route() {
   d.querySelectorAll('a').forEach(a => {
     if (a.dataset.ic) a.innerHTML = ic(a.dataset.ic, 22) + '<span>' + a.textContent + '</span>';
     a.onclick = () => d.classList.add('hidden');
+  });
+}
+
+/* ---------- android back button: stay inside the app ---------- */
+{
+  const dr = $('#drawer');
+  let lastBack = 0;
+  try { history.replaceState({ tl: 1 }, '', location.href); } catch (e) {}
+  try { history.pushState({ tl: 1 }, '', location.href); } catch (e) {}
+  window.addEventListener('popstate', e => {
+    if (!dr.classList.contains('hidden')) {
+      dr.classList.add('hidden');
+      try { history.pushState({ tl: 1 }, '', location.href); } catch (err) {}
+      return;
+    }
+    if (e.state && e.state.tl) return;
+    const now = Date.now();
+    if (now - lastBack < 2000) { try { history.back(); } catch (err) {} return; }
+    lastBack = now;
+    try { history.pushState({ tl: 1 }, '', location.href); } catch (err) {}
+    toast('اضغط رجوع مرة أخرى للخروج من التطبيق');
   });
 }
 
