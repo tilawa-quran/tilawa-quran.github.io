@@ -42,7 +42,10 @@ function cardView() {
   const prev = document.createElement('canvas'); prev.id = 'vprev';
   const pf = document.createElement('div'); pf.className = 'field'; pf.innerHTML = '<label>معاينة</label>'; pf.appendChild(prev); c.appendChild(pf);
   const bGo = document.createElement('button'); bGo.className = 'btn ghost'; bGo.textContent = '⬇ تنزيل الصورة'; bGo.style.width = '100%';
-  c.appendChild(bGo);
+  const sizeLab = document.createElement('p'); sizeLab.className = 'muted'; sizeLab.style.cssText = 'margin:6px 0 2px;text-align:center;font-size:14px'; sizeLab.textContent = 'جارٍ حساب حجم الصورة…';
+  const prog = document.createElement('div'); prog.className = 'progress hidden'; prog.innerHTML = '<i></i>';
+  const progLab = document.createElement('p'); progLab.className = 'muted'; progLab.style.cssText = 'margin:6px 0 8px;text-align:center;font-size:13px';
+  c.append(sizeLab, prog, progLab, bGo);
 
   async function draw() {
     const [w, h] = VASPECTS[sAsp.value];
@@ -57,17 +60,77 @@ function cardView() {
     const sname = Q[s0].name.replace('سُورَةُ ', '');
     g.font = Math.round(w * .03) + 'px Cairo'; g.fillStyle = '#d4af37'; g.textAlign = 'center';
     g.fillText(sname + ' · تِلاوة', w / 2, h - Math.round(w * .075));
+    refreshSize();
   }
   draw();
 
-  bGo.onclick = () => {
-    prev.toBlob(blob => {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = 'tilawa-' + (+sSur.value + 1) + '-' + sAy.value + '.png';
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
+  let curBlob = null, drawSeq = 0;
+
+  function canvasBlob() {
+    return new Promise(res => {
+      try {
+        prev.toBlob(b => {
+          if (b) { res(b); return; }
+          try {
+            const d = prev.toDataURL('image/png');
+            const bin = atob(d.split(',')[1]);
+            const u = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+            res(new Blob([u], {type: 'image/png'}));
+          } catch (e) { res(null); }
+        }, 'image/png');
+      } catch (e) { res(null); }
+    });
+  }
+
+  async function refreshSize() {
+    const my = ++drawSeq;
+    curBlob = null;
+    sizeLab.textContent = 'جارٍ حساب حجم الصورة…';
+    const b = await canvasBlob();
+    if (my !== drawSeq) return;
+    curBlob = b;
+    sizeLab.textContent = b ? ('حجم الصورة: ' + (b.size / 1048576).toFixed(2) + ' ميجا') : 'تعذر تجهيز الصورة، جرّب تغيير الخلفية';
+  }
+
+  function saveBlob(blob, name) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name; a.rel = 'noopener'; a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 60000);
+  }
+
+  bGo.onclick = async () => {
+    if (bGo.disabled) return;
+    bGo.disabled = true;
+    try {
+      if (!curBlob) await refreshSize();
+      if (!curBlob) { progLab.textContent = 'تعذر تجهيز الصورة. جرّب تغيير الخلفية أو الخط.'; toast('تعذر تجهيز الصورة'); return; }
+      const total = curBlob.size;
+      const mb = n => (n / 1048576).toFixed(2);
+      prog.classList.remove('hidden');
+      prog.firstElementChild.style.width = '0%';
+      progLab.textContent = 'نزل 0.00 من ' + mb(total) + ' ميجا · فاضل ' + mb(total) + ' ميجا';
+      const chunk = 64 * 1024, parts = [];
+      for (let off = 0; off < total; off += chunk) {
+        parts.push(curBlob.slice(off, Math.min(off + chunk, total)));
+        const done = Math.min(off + chunk, total);
+        prog.firstElementChild.style.width = Math.round(done / total * 100) + '%';
+        progLab.textContent = 'نزل ' + mb(done) + ' من ' + mb(total) + ' ميجا · فاضل ' + mb(total - done) + ' ميجا';
+        await new Promise(r => setTimeout(r, 25));
+      }
+      saveBlob(new Blob(parts, {type: 'image/png'}), 'tilawa-' + (+sSur.value + 1) + '-' + sAy.value + '.png');
+      prog.firstElementChild.style.width = '100%';
+      progLab.textContent = 'تم تنزيل الصورة (' + mb(total) + ' ميجا). لو مش لاقيها، افتح «التنزيلات» في المتصفح.';
       toast('تم تنزيل الصورة');
-    }, 'image/png');
+    } catch (e) {
+      progLab.textContent = 'تعذر حفظ الصورة: ' + ((e && e.message) || e);
+      toast('تعذر حفظ الصورة');
+    } finally {
+      bGo.disabled = false;
+      setTimeout(() => { prog.classList.add('hidden'); }, 4000);
+    }
   };
 }
