@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#073F32">
+<meta name="robots" content="noindex">
+<title>تِلاوة | تعيين كلمة سر جديدة</title>
+<style>
+  :root{--bg:#073F32;--surf:#fff;--txt:#1b2b26;--sub:#6b7f78;--gold:#c9a227;--pri:#0b3d2e}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
+  .card{background:var(--surf);border-radius:20px;padding:24px;max-width:420px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+  h1{font-size:20px;margin:0 0 6px}
+  p.lead{margin:0 0 18px;color:var(--sub);font-size:14px;line-height:1.6}
+  label{display:block;font-size:13px;margin:14px 0 6px;font-weight:600}
+  input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #d8e2dd;font-size:16px;font-family:inherit;background:#f7faf9}
+  input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+  button{margin-top:18px;width:100%;padding:14px;border:0;border-radius:12px;background:var(--pri);color:#fff;font-size:16px;font-weight:700;font-family:inherit}
+  button:disabled{opacity:.5}
+  .msg{margin-top:14px;font-size:14px;line-height:1.6;padding:12px;border-radius:12px;display:none}
+  .ok{background:#e8f6ee;color:#11643a;display:block}
+  .err{background:#fdecec;color:#9b1c1c;display:block}
+  .muted{color:var(--sub);font-size:12px;margin-top:16px;line-height:1.7}
+  a{color:var(--pri)}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>تعيين كلمة سر جديدة</h1>
+  <p class="lead">اكتب كلمة السر الجديدة مرتين. إحنا مش بنشوفها ولا بنخزّنها عندنا.</p>
+  <form id="f">
+    <label for="p1">كلمة السر الجديدة</label>
+    <input id="p1" type="password" autocomplete="new-password" minlength="6" required>
+    <label for="p2">تأكيد كلمة السر</label>
+    <input id="p2" type="password" autocomplete="new-password" minlength="6" required>
+    <button id="go" type="submit">حفظ كلمة السر</button>
+  </form>
+  <div id="msg" class="msg"></div>
+  <p class="muted">بعد الحفظ ارجع لتطبيق تِلاوة وسجّل الدخول بكلمة السر الجديدة. لو اللينك انتهى، اطلب لينك استعادة جديد من داخل التطبيق.</p>
+</div>
+<script>
+(function () {
+  var SB = 'https://eauhznabtlzqqfdgtxrb.supabase.co';
+  var KEY = 'sb_publishable_w6ocVmZMehBYSNUWBkS5KQ_j7SJLwpK';
+  var msg = document.getElementById('msg');
+  var go = document.getElementById('go');
+  var token = null;
+
+  function show(kind, text) { msg.className = 'msg ' + kind; msg.textContent = text; }
+
+  function parseHash() {
+    var h = (location.hash || '').replace(/^#/, '');
+    var out = {};
+    h.split('&').forEach(function (kv) {
+      if (!kv) return;
+      var i = kv.indexOf('=');
+      out[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' '));
+    });
+    return out;
+  }
+
+  var q = parseHash();
+  if (q.error || q.error_description) {
+    show('err', 'اللينك مش صالح أو انتهت صلاحيته. اطلب لينك استعادة جديد من التطبيق.');
+    go.disabled = true;
+    return;
+  }
+  if (q.access_token) { token = q.access_token; }
+  if (!token) {
+    var s = new URLSearchParams(location.search);
+    if (s.get('token_hash')) {
+      fetch(SB + '/auth/v1/verify?token=' + encodeURIComponent(s.get('token_hash')) + '&type=recovery', {
+        headers: { apikey: KEY }
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j && j.access_token) { token = j.access_token; history.replaceState(null, '', location.pathname); }
+        else show('err', 'اللينك مش صالح أو انتهت صلاحيته. اطلب لينك جديد.');
+      }).catch(function () { show('err', 'تعذر الاتصال. جرّب تاني.'); });
+    } else {
+      show('err', 'افتح اللينك من رسالة الاستعادة اللي وصلتك على بريدك.');
+      go.disabled = true;
+    }
+  }
+
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var a = document.getElementById('p1').value, b = document.getElementById('p2').value;
+    if (a.length < 6) { show('err', 'كلمة السر لازم ٦ حروف على الأقل.'); return; }
+    if (a !== b) { show('err', 'كلمتين السر مش زي بعض.'); return; }
+    if (!token) { show('err', 'اللينك مش صالح. اطلب لينك جديد.'); return; }
+    go.disabled = true;
+    fetch(SB + '/auth/v1/user', {
+      method: 'PUT',
+      headers: { apikey: KEY, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: a })
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (res.ok) {
+          show('ok', 'تم تغيير كلمة السر. افتح تطبيق تِلاوة وسجّل الدخول بالكلمة الجديدة.');
+          history.replaceState(null, '', location.pathname);
+        } else {
+          var m = (res.j && (res.j.msg || res.j.message)) || '';
+          show('err', 'تعذر الحفظ: ' + m + (m ? '' : 'اللينك ممكن يكون انتهى — اطلب لينك جديد.'));
+          go.disabled = false;
+        }
+      }).catch(function () { show('err', 'تعذر الاتصال بالسيرفر. جرّب تاني.'); go.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
