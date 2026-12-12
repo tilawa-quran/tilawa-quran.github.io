@@ -33,6 +33,7 @@
     <a href="#/settings" data-ic="tune">الإعدادات</a>
     <a href="#/about" data-ic="info">عن التطبيق</a>
     <a href="https://github.com/tilawa-quran/tilawa-quran.github.io/releases/latest/download/tilawa-v34.apk" class="apk" data-apk data-ic="download">تحميل التطبيق (APK) <small id="apkVer" style="opacity:.75;font-size:11px"></small></a>
+    <p id="apkNote" class="muted" style="display:none;font-size:12px;line-height:1.6;margin:8px 14px 0;opacity:.9"></p>
   </aside>
 </div>
 <main id="view"></main>
@@ -47,17 +48,19 @@
 <script>
 /* APK link comes from latest.json (never cached) so the page can't point at a dead file. */
 (function () {
-  function apply(url, ver) {
+  function apply(url, ver, note) {
     document.querySelectorAll('a.apk, a[data-apk], a[href*="releases/latest/download"], a[href*="/releases/download/"]').forEach(function (a) {
       a.href = url; a.setAttribute('data-apk', '1');
     });
     var v = document.getElementById('apkVer');
     if (v && ver) v.textContent = 'v' + ver;
+    var n = document.getElementById('apkNote');
+    if (n && note) { n.textContent = note; n.style.display = 'block'; }
   }
   function load() {
     fetch('latest.json?v=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { if (j && j.apkUrl) apply(j.apkUrl, j.versionName || j.versionCode); })
+      .then(function (j) { if (j && j.apkUrl) apply(j.apkUrl, j.versionName || j.versionCode, j.reinstallNote || ''); })
       .catch(function () {});
   }
   load();
