@@ -1,4 +1,4 @@
-const SHELL = 'tilawa-shell-v7';
+const SHELL = 'tilawa-shell-v8';
 const ASSETS = [
   'index.html', 'style.css', 'core.js', 'player.js', 'video.js', 'manifest.webmanifest',
   'data/quran.json', 'data/reciters.json', 'data/full_sources.json',
@@ -109,6 +109,10 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (u.origin !== location.origin) return; // audio handled by the page cache
+  if (e.request.method === 'GET' && (u.pathname.endsWith('/latest.json') || u.pathname.endsWith('/index.html') || u.pathname === '/' || u.pathname.endsWith('/sw.js'))) {
+    e.respondWith(fetch(e.request, {cache: 'no-store'}).then(resp => resp).catch(() => caches.match(e.request, {ignoreSearch: true})));
+    return;
+  }
   e.respondWith(caches.match(e.request, {ignoreSearch: true}).then(r => r || fetch(e.request).then(resp => {
     if (resp.ok && e.request.method === 'GET') { const cp = resp.clone(); caches.open(SHELL).then(c => c.put(e.request, cp)); }
     return resp;
