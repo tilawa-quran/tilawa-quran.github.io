@@ -1,9 +1,9 @@
 {
-  "apkUrl": "https://github.com/tilawa-quran/tilawa-quran.github.io/releases/latest/download/tilawa-v35.apk",
-  "versionCode": 35,
-  "versionName": "3.5",
-  "notes": "المكتبة بقت تعرض السور المنزّلة، الرجوع بيفضل جوّه التطبيق، وحجم السورة وتقدّمها بالميجا قبل وأثناء التنزيل.",
+  "apkUrl": "https://github.com/tilawa-quran/tilawa-quran.github.io/releases/latest/download/tilawa-v38.apk",
+  "versionCode": 38,
+  "versionName": "3.8",
+  "notes": "التنزيل مبقاش بيعلّق، شريط تقدّم في صف السورة، المكتبة بتعرض المنزّل، الرجوع جوّه التطبيق، تكرار الآية، وشريط مدة في المشغل.",
   "requiresReinstall": true,
-  "reinstallNote": "لو عندك النسخة القديمة، احذفها مرة واحدة ونزّل النسخة الجديدة. بعد كده كل التحديثات هتتركب عادي.",
+  "reinstallNote": "لو عندك نسخة قديمة، احذفها مرة واحدة ونزّل النسخة الجديدة. بعد كده كل التحديثات هتتركب عادي.",
   "updated": "2026-12-12"
 }
